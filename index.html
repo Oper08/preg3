@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#111110" />
+  <title>Приглашение — Ануар & Назерке</title>
+
+  <!-- Шрифты -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Основные стили -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <!-- Фоновая текстура / мрамор + прожилки -->
+    <div class="marble-bg" aria-hidden="true"></div>
+
+    <!-- Основной контейнер -->
+    <header class="hero" role="banner">
+      <div class="hero-inner">
+        <p class="eyebrow">Приглашение</p>
+        <h1 class="names">Ануар <span class="amp">&amp;</span> Назерке</h1>
+        <p class="lead">Мы будем рады видеть вас на нашей церемонии</p>
+
+        <div class="meta">
+          <time datetime="2025-10-12T17:00">12 октября 2025 — 17:00</time>
+          <span class="dot">•</span>
+          <span>Аlem Hall, Алматы</span>
+        </div>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#details">Подробнее</a>
+          <a class="btn btn-ghost" href="#rsvp">Подтвердить</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" role="main">
+      <!-- Детали -->
+      <section id="details" class="panel">
+        <div class="panel-inner">
+          <h2>Когда и где</h2>
+          <p class="big"><strong>12 октября 2025</strong></p>
+          <p class="muted">Alem Hall, г. Алматы</p>
+
+          <hr class="ornament" />
+
+          <h3>Программа</h3>
+          <ul class="timeline">
+            <li><strong>16:30</strong> — Сбор гостей, welcome-зона</li>
+            <li><strong>17:00</strong> — Церемония</li>
+            <li><strong>18:00</strong> — Ужин и тосты</li>
+            <li><strong>21:00</strong> — Танцы</li>
+          </ul>
+
+          <div class="panel-actions">
+            <a class="btn btn-ghost" href="https://maps.google.com?q=Alem+Hall+Almaty" target="_blank" rel="noopener">Открыть карту</a>
+            <a class="btn btn-ghost" href="tel:+77000000000">Позвонить</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- RSVP -->
+      <section id="rsvp" class="panel">
+        <div class="panel-inner">
+          <h2>RSVP</h2>
+          <p class="muted">Пожалуйста, подтвердите участие до <strong>1 октября</strong></p>
+
+          <form class="rsvp-form" onsubmit="event.preventDefault(); saveRSVP();">
+            <label class="field">
+              <span class="label">Имя и фамилия</span>
+              <input name="name" type="text" required placeholder="Ваше имя" />
+            </label>
+
+            <div class="row">
+              <label class="field">
+                <span class="label">Телефон</span>
+                <input name="phone" type="tel" required placeholder="+7 (___) ___-__-__" />
+              </label>
+
+              <label class="field">
+                <span class="label">Гостей</span>
+                <input name="guests" type="number" min="1" max="8" value="1" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="label">Комментарий (аллергии/пожелания)</span>
+              <textarea name="note" rows="3" placeholder="Опционально"></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Отправить</button>
+              <button class="btn btn-ghost" type="button" onclick="clearRSVP()">Очистить</button>
+            </div>
+
+            <p id="rsvp-status" class="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Параформа: печать / QR -->
+      <section class="panel subtle">
+        <div class="panel-inner">
+          <h3>Печать & QR</h3>
+          <p class="muted">Для удобства гостей можно распечатать это приглашение или открыть QR (ссылка на страницу).</p>
+          <div class="panel-actions">
+            <a class="btn btn-ghost" href="#" onclick="window.print();return false">Распечатать</a>
+            <a class="btn btn-ghost" href="#" onclick="alert('Сюда можно добавить генерацию QR-кода.');return false">Показать QR</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <p>С любовью — Ануар & Назерке • 2025</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Минимальная логика RSVP (локально) -->
+  <script>
+    const statusEl = document.getElementById('rsvp-status');
+
+    function saveRSVP(){
+      const form = document.querySelector('.rsvp-form');
+      const data = Object.fromEntries(new FormData(form).entries());
+      try {
+        localStorage.setItem('wedding_rsvp_v3', JSON.stringify(data));
+        statusEl.textContent = 'Спасибо! Ваше подтверждение сохранено локально.';
+        statusEl.style.color = '#9fcf9a';
+        form.reset();
+      } catch(e) {
+        statusEl.textContent = 'Не удалось сохранить — проверьте настройки браузера.';
+        statusEl.style.color = '#f2b5b5';
+      }
+    }
+
+    function clearRSVP(){
+      localStorage.removeItem('wedding_rsvp_v3');
+      document.querySelector('.rsvp-form').reset();
+      statusEl.textContent = 'Данные удалены.';
+      statusEl.style.color = '#ffd89b';
+      setTimeout(()=>statusEl.textContent='', 2500);
+    }
+
+    // Prefill
+    (function(){
+      try {
+        const saved = JSON.parse(localStorage.getItem('wedding_rsvp_v3') || 'null');
+        if (saved) {
+          const form = document.querySelector('.rsvp-form');
+          for (const k in saved) {
+            const el = form.elements[k];
+            if (el) el.value = saved[k];
+          }
+          statusEl.textContent = 'Найдено предыдущее подтверждение.';
+          statusEl.style.color = '#9fcf9a';
+        }
+      } catch(e){}
+    })();
+  </script>
+</body>
+</html>

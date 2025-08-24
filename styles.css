@@ -1,0 +1,286 @@
+/* =========================
+   MARBLE / ANTIQUE WEDDING
+   Mobile-first, responsive
+   ========================= */
+
+/* Подключаем шрифты (см. index.html) */
+:root{
+    --bg-deep: #0f0f10;
+    --card: rgba(255,255,255,0.04);
+    --soft: rgba(255,255,255,0.06);
+    --muted: #bfb8b0;
+    --cream: #f6efe6;
+    --gold: #d4af37;
+    --rose-gold: #e08b7a;
+    --accent: linear-gradient(90deg, rgba(212,175,55,1), rgba(224,139,136,1));
+    --radius: 18px;
+    --glass-shadow: 0 10px 30px rgba(2,2,2,0.6);
+    --max-width: 980px;
+  }
+  
+  /* Reset */
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg-deep);
+    color: var(--cream);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.45;
+  }
+  
+  /* ---------- MARBLE BACKGROUND EFFECT ----------
+     This uses layered gradients + subtle noise to mimic marble
+     and gold veins. You can replace .marble-bg background-image
+     with a real jpeg if you prefer an exact texture.
+     ------------------------------------------------*/
+  .marble-bg{
+    position:fixed;
+    inset:0;
+    z-index: -2;
+    pointer-events: none;
+  
+    /* base dark marble tones */
+    background-image:
+      radial-gradient(1200px 600px at 10% 10%, rgba(255,255,255,0.02), transparent 12%),
+      radial-gradient(900px 500px at 90% 80%, rgba(255,255,255,0.02), transparent 12%),
+      linear-gradient(180deg, #121212 0%, #0b0b0b 100%),
+  
+      /* soft veins (light) */
+      linear-gradient(160deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.00) 30%),
+      linear-gradient(200deg, rgba(255,255,255,0.018) 0%, rgba(255,255,255,0.00) 25%),
+  
+      /* golden thin veins — repeated lines with mask for organic look */
+      repeating-linear-gradient(120deg,
+        rgba(212,175,55,0.05) 0px,
+        rgba(212,175,55,0.05) 1px,
+        rgba(212,175,55,0.0) 5px
+      ),
+  
+      /* overlay noise (subtle) */
+      linear-gradient(rgba(0,0,0,0.18), rgba(0,0,0,0.28));
+    background-blend-mode: overlay, overlay, normal, soft-light, screen, multiply;
+    filter: saturate(0.95) contrast(1.06);
+  }
+  
+  /* Add decorative gold vein strokes using pseudo-elements */
+  .marble-bg::before,
+  .marble-bg::after{
+    content:'';
+    position:absolute; inset:0;
+    background-repeat:no-repeat;
+    opacity:0.95;
+    mix-blend-mode: screen;
+    pointer-events:none;
+  }
+  
+  /* golden curved vein */
+  .marble-bg::before{
+    background-image:
+      radial-gradient(400px 90px at 10% 20%, rgba(212,175,55,0.12), rgba(212,175,55,0.0) 40%),
+      radial-gradient(600px 140px at 80% 75%, rgba(224,139,136,0.08), rgba(224,139,136,0.0) 35%),
+      linear-gradient(120deg, rgba(212,175,55,0.16) 0%, rgba(212,175,55,0.06) 30%, rgba(212,175,55,0.0) 60%);
+    transform: translateZ(0);
+    filter: blur(6px) contrast(1.05);
+  }
+  
+  /* thin gold cracked veins */
+  .marble-bg::after{
+    background-image:
+      linear-gradient(110deg, rgba(212,175,55,0.45) 0%, rgba(212,175,55,0.28) 20%, rgba(212,175,55,0.0) 45%),
+      linear-gradient(200deg, rgba(212,175,55,0.22) 0%, rgba(212,175,55,0.08) 20%, rgba(212,175,55,0.0) 50%);
+    transform: rotate(-6deg);
+    mask-image: radial-gradient(closest-side, rgba(0,0,0,1), rgba(0,0,0,0.9) 65%, transparent 100%);
+    filter: blur(1px);
+  }
+  
+  /* ---------- PAGE LAYOUT ---------- */
+  .page{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+  }
+  
+  /* HERO */
+  .hero{
+    padding: 42px 18px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+  }
+  
+  .hero-inner{
+    width:100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    backdrop-filter: blur(6px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius: 16px;
+    padding: 28px 18px;
+    box-shadow: var(--glass-shadow);
+    border: 1px solid rgba(255,255,255,0.03);
+  }
+  
+  /* eyebrow */
+  .eyebrow{
+    font-size: .78rem;
+    color: var(--muted);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+    font-weight:600;
+  }
+  
+  /* Names */
+  .names{
+    margin: 0;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(1.8rem, 6vw, 3.2rem);
+    line-height:1;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    text-shadow: 0 6px 18px rgba(0,0,0,0.6);
+  }
+  .amp{
+    display:inline-block;
+    margin: 0 8px;
+    color: var(--gold);
+    font-family: "Cinzel", serif;
+    transform: translateY(-4px);
+    font-weight:700;
+  }
+  
+  /* lead text */
+  .lead{ margin: 10px 0 8px; color: var(--muted); font-size: .98rem; }
+  
+  /* meta */
+  .meta{ color: var(--muted); margin-top:8px; font-size: .95rem; display:flex; gap:8px; align-items:center; justify-content:center; flex-wrap:wrap; }
+  .meta .dot{ color: rgba(255,255,255,0.12); }
+  
+  /* CTA */
+  .hero-cta{ margin-top:18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:10px 16px;
+    border-radius: 12px;
+    text-decoration:none;
+    font-weight:600;
+    cursor:pointer;
+    border: 1px solid transparent;
+  }
+  
+  /* Primary — gold filled */
+  .btn-primary{
+    background: var(--gold);
+    color:#111;
+    box-shadow: 0 8px 22px rgba(212,175,55,0.12);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-primary:hover{ transform: translateY(-4px); box-shadow: 0 18px 40px rgba(212,175,55,0.12); }
+  
+  /* Ghost — subtle glass */
+  .btn-ghost{
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: border-color .18s ease, color .18s ease, transform .18s ease;
+  }
+  .btn-ghost:hover{ border-color: rgba(212,175,55,0.28); color: var(--gold); transform: translateY(-3px); }
+  
+  /* MAIN PANELS */
+  main{ width:100%; max-width: var(--max-width); margin: 24px auto; padding: 0 16px 28px; flex:1 0 auto; }
+  
+  .panel{
+    margin: 12px 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius: var(--radius);
+    border: 1px solid rgba(255,255,255,0.03);
+    padding: 18px;
+    box-shadow: var(--glass-shadow);
+  }
+  .panel-inner{ max-width: 900px; margin: 0 auto; }
+  
+  .panel h2{ margin: 0 0 8px; font-family: "Cinzel", serif; color: var(--gold); font-size: 1.2rem; }
+  .panel h3{ margin: 14px 0 8px; color: var(--rose-gold); }
+  
+  /* big date */
+  .big{ font-size: 1.2rem; margin: 6px 0; color: var(--cream); font-weight:600; }
+  .muted{ color: var(--muted); }
+  
+  /* ornament */
+  .ornament{
+    border: none;
+    height: 2px;
+    width: 120px;
+    margin: 12px auto;
+    background: linear-gradient(90deg, transparent, rgba(212,175,55,0.5), transparent);
+    border-radius: 2px;
+  }
+  
+  /* timeline */
+  .timeline{ padding:0; margin: 8px 0 0; list-style:none; }
+  .timeline li{ padding:10px 0; border-bottom: 1px dashed rgba(255,255,255,0.03); display:flex; gap:12px; align-items:flex-start; }
+  .timeline li strong{ min-width:72px; display:inline-block; color:var(--gold); font-family: "Cinzel", serif; }
+  
+  /* actions inside panels */
+  .panel-actions{ margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; }
+  
+  /* RSVP form */
+  .rsvp-form{ display:flex; flex-direction:column; gap:12px; margin-top:8px; }
+  .field{ display:flex; flex-direction:column; gap:8px; font-size:.95rem; }
+  .row{ display:flex; gap:12px; flex-direction:column; }
+  .field input, .field textarea{
+    padding:12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.05);
+    background: rgba(255,255,255,0.02);
+    color: var(--cream);
+    outline: none;
+    font-size: 1rem;
+  }
+  .field input:focus, .field textarea:focus{
+    box-shadow: 0 6px 18px rgba(212,175,55,0.08);
+    border-color: rgba(212,175,55,0.22);
+  }
+  
+  /* form actions */
+  .form-actions{ display:flex; gap:10px; margin-top:6px; justify-content:flex-start; flex-wrap:wrap; }
+  .status{ margin-top:8px; color: var(--muted); }
+  
+  /* subtle panel variant */
+  .panel.subtle{ background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.008)); border-style: dashed; }
+  
+  /* footer */
+  .site-footer{ padding: 18px 16px; text-align:center; color: var(--muted); font-size:.95rem; }
+  
+  /* ---------- RESPONSIVE ---------- */
+  @media (min-width: 640px){
+    .hero{ padding: 56px 20px 38px; }
+    .hero-inner{ padding: 36px; }
+    .hero-cta{ gap:12px; }
+    .row{ flex-direction:row; }
+  }
+  
+  @media (min-width: 920px){
+    .hero-inner{ display:flex; align-items:center; justify-content:space-between; text-align:left; gap:20px; padding: 42px; }
+    .hero-inner .meta, .hero-inner .hero-cta { justify-content:flex-start; }
+    .names{ font-size: clamp(2.4rem, 4vw, 4rem); }
+    main{ margin-top: 34px; }
+  }
+  
+  /* PRINT STYLES (simple) */
+  @media print{
+    .marble-bg{ display:none; }
+    .btn, .panel-actions, .hero-cta { display:none !important; }
+    body{ background: #fff; color: #111; }
+    .panel, .hero-inner{ box-shadow:none; border: none; background: transparent; }
+  }
+  
